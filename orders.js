@@ -7,6 +7,9 @@ const t=(es,en)=>appLanguage==='es'?es:en;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};
 const store=l=>{try{localStorage.setItem(KEY,JSON.stringify(l));return true}catch(e){alert(t('No se pudo guardar.','Could not save.'));return false}};
+const str=v=>String(v??'');
+function clean(d){const o={id:str(d.id),issuedAt:Number(d.issuedAt)||0};FIELDS.forEach(([k])=>o[k]=str(d[k]));o.variety=(Array.isArray(d.variety)?d.variety:[]).filter(v=>VARS.includes(v));o.products=[0,1,2,3,4].map(i=>{const p=(d.products||[])[i]||{};return{name:str(p.name),mix:str(p.mix),qty:str(p.qty)}});return o}
+function decode(text){const m=String(text).match(/VT1:([A-Za-z0-9+/=]+)/);if(!m)return null;try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0))));return d&&d.id&&d.orchard?clean(d):null}catch(e){return null}}
 function button(label,fn,secondary){const b=document.createElement('button');b.type='button';b.textContent=label;if(secondary)b.className='secondary';b.onclick=fn;return b}
 function bar(...buttons){const d=document.createElement('div');d.className='actions';d.append(...buttons);panel.appendChild(d)}
 const back=()=>button(t('Volver a órdenes','Back to orders'),()=>show({name:'list'}),true);
@@ -19,20 +22,16 @@ const panel=document.createElement('section');panel.id='ordersPanel';panel.class
 document.querySelector('main').insertBefore(panel,$('paper'));
 const navBtn=document.createElement('button');navBtn.id='ordersBtn';navBtn.onclick=()=>show({name:'list'});
 document.querySelector('nav').insertBefore(navBtn,$('langToggle'));
-const file=document.createElement('input');file.type='file';file.id='orderFile';file.className='hidden';document.querySelector('nav').appendChild(file);
-const str=v=>String(v??'');
-function clean(d){const o={id:str(d.id),issuedAt:Number(d.issuedAt)||0};FIELDS.forEach(([k])=>o[k]=str(d[k]));o.variety=(Array.isArray(d.variety)?d.variety:[]).filter(v=>VARS.includes(v));o.products=[0,1,2,3,4].map(i=>{const p=(d.products||[])[i]||{};return{name:str(p.name),mix:str(p.mix),qty:str(p.qty)}});return o}
-file.onchange=()=>{const f=file.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{file.value='';let o;
- try{const d=JSON.parse(r.result);if(d.type!=='order'||!d.order.id||!d.order.orchard)throw 0;o=clean(d.order)}catch(e){alert(t('Este archivo no es una orden de Verger Thompson.','This is not a Verger Thompson order file.'));return}
- const prev=load().find(x=>x.id===o.id);if(prev&&prev.issuedAt>o.issuedAt){alert(t('Ya tienes una versión más nueva de esta orden.','You already have a newer version of this order.'));return}
- if(store([o,...load().filter(x=>x.id!==o.id)]))show({name:'detail',order:o})};r.readAsText(f)};
 function show(v){view=v;$('formPanel').classList.add('hidden');$('savedPanel').classList.add('hidden');panel.classList.remove('hidden');render();window.scrollTo(0,0)}
 function render(){
  navBtn.textContent=t('Órdenes','Orders');
  if(view.name==='detail'){const o=view.order;panel.innerHTML=detail(o);
   bar(button(t('Crear reporte con esta orden','Start report from this order'),()=>toReport(o)));
   bar(button(t('Borrar','Delete'),()=>{if(confirm(t('¿Borrar esta orden?','Delete this order?'))){store(load().filter(x=>x.id!==o.id));show({name:'list'})}},true),back());
- }else{panel.innerHTML='<h2>'+t('Órdenes recibidas','Received orders')+'</h2>';bar(button(t('Abrir archivo de orden','Open order file'),()=>file.click()));listOrders()}
+ }else if(view.name==='receive'){
+  panel.innerHTML='<h2>'+t('Recibir orden','Receive order')+'</h2><label class="field">'+t('Pega aquí el mensaje completo','Paste the whole message here')+'<textarea id="orderPaste" rows="8"></textarea></label>';
+  bar(button(t('Abrir orden','Open order'),()=>{const o=decode($('orderPaste').value);if(!o){alert(t('No encontré una orden completa. Copia todo el mensaje e inténtalo de nuevo.','No complete order found. Copy the whole message and try again.'));return}const prev=load().find(x=>x.id===o.id);if(prev&&prev.issuedAt>o.issuedAt){alert(t('Ya tienes una versión más nueva de esta orden.','You already have a newer version of this order.'));return}if(store([o,...load().filter(x=>x.id!==o.id)]))show({name:'detail',order:o})}),back());
+ }else{panel.innerHTML='<h2>'+t('Órdenes recibidas','Received orders')+'</h2>';bar(button(t('Recibir orden','Receive order'),()=>show({name:'receive'})));listOrders()}
 }
 function toReport(o){
  newReport();
@@ -43,6 +42,6 @@ function toReport(o){
 }
 const wrap=(name,after)=>{const f=window[name];window[name]=function(...a){const r=f.apply(this,a);after();return r}};
 ['newReport','showForm','showSaved'].forEach(n=>wrap(n,()=>panel.classList.add('hidden')));
-wrap('applyLanguage',render);
+wrap('applyLanguage',()=>{if(view.name==='receive')navBtn.textContent=t('Órdenes','Orders');else render()});
 render();
 })();

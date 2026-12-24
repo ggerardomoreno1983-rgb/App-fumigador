@@ -1,4 +1,4 @@
-const PREFIX='vf-',CACHE=PREFIX+'v1';
+const PREFIX='vf-',CACHE=PREFIX+'v2';
 const FILES=["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./verge-logo.png", "./orders.js", "./rpt.js", "./suggest.js"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 // Solo borra las copias viejas de esta app, no las de la otra.
