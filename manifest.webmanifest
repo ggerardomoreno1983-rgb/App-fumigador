@@ -1,7 +1,7 @@
 {
-  "name": "Verger Fumigador",
-  "short_name": "Verger Fumigador",
-  "description": "Órdenes recibidas y reportes de fumigación.",
+  "name": "Verger Órdenes",
+  "short_name": "Verger Órdenes",
+  "description": "Elaborar y enviar órdenes de fumigación.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
