@@ -18,7 +18,7 @@ const save=window.saveReport;window.saveReport=function(){save();if($('operator'
 
 const box=document.createElement('span');box.className='no-print';box.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin-top:4px';
 function show(input){
-  const group=groupOf(input.id);box.innerHTML='';if(!group){box.remove();return}
+  const group=groupOf(input.id);box.innerHTML='';if(!group||input.readOnly){box.remove();return}
   const typed=input.value.trim().toLowerCase();
   (memory[group]||[]).filter(v=>v.toLowerCase().includes(typed)&&v.toLowerCase()!==typed).slice(0,6).forEach(v=>{
     const chip=document.createElement('span');chip.style.cssText='display:inline-flex;max-width:100%;background:#e5ece7;border-radius:18px;overflow:hidden';
