@@ -21,8 +21,8 @@ document.querySelector('#appform .actions').before(note);
 function paint(){
   const locked=!!state&&!state.unlocked;
   [...TEXT,...PRODUCTS].forEach(id=>$(id).readOnly=locked&&id in state.base);
-  // La fecha de la orden no se desbloquea nunca. (En iPhone se necesita disabled.)
-  $('date').disabled=!!(state&&state.date);
+  // La fecha nunca se puede cambiar: es la de la orden o la de hoy. (En iPhone se necesita disabled.)
+  $('date').disabled=true;
   varieties().forEach(x=>x.disabled=locked&&'variety' in state.base);
   btn.textContent=t('Modificar orden','Modify order');btn.classList.toggle('hidden',!locked);
   note.classList.toggle('hidden',!state);
@@ -48,4 +48,8 @@ wrap('applyLanguage',f=>()=>{f();paint()});
 const mark=document.createElement('div');mark.id='pr-modified';mark.style.cssText='display:none;text-align:center;color:#c62828;font-weight:bold;margin-top:3mm';
 $('paper').appendChild(mark);
 wrap('fillPaper',f=>(o=values())=>{f(o);mark.textContent='Report modified by the applicator / Reporte modificado por el fumigador';mark.style.display=changed(o)?'block':'none'});
+paint();
+// Si la app quedó abierta desde otro día, un reporte nuevo toma la fecha de hoy.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!state&&!currentId)$('date').value=today()});
+const ver=document.createElement('p');ver.className='muted no-print';ver.id='appVersion';ver.style.textAlign='right';ver.textContent='Versión 10';$('appform').appendChild(ver);
 })();
