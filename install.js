@@ -3,7 +3,7 @@
 let prompt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e});
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return; // ya está instalada
-const t=(es,en)=>document.documentElement.lang==='en'?en:es;
+const t=tr;
 const nav=document.querySelector('nav'),btn=document.createElement('button');btn.type='button';btn.id='installMain';
 nav.insertBefore(btn,document.getElementById('langToggle'));
 const dlg=document.createElement('dialog');dlg.id='installDialog';dlg.className='no-print';

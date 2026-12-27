@@ -24,8 +24,8 @@ function show(input){
     const chip=document.createElement('span');chip.style.cssText='display:inline-flex;max-width:100%;background:#e5ece7;border-radius:18px;overflow:hidden';
     const make=(text,fn)=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.textContent=text;b.style.cssText='border:0;background:none;color:#183b2b;padding:9px 12px;min-height:40px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';b.onpointerdown=e=>e.preventDefault();b.onclick=e=>{e.preventDefault();fn()};chip.appendChild(b);return b};
     make(v,()=>{input.value=v;box.remove()});
-    const x=make('×',()=>{if(confirm((appLanguage==='es'?'¿Olvidar “':'Forget “')+v+(appLanguage==='es'?'”?':'”?'))){memory[group]=memory[group].filter(y=>y!==v);persist();show(input)}});
-    x.style.flex='none';x.setAttribute('aria-label',(appLanguage==='es'?'Olvidar ':'Forget ')+v);
+    const x=make('×',()=>{if(confirm((tr('¿Olvidar “','Forget “'))+v+(tr('”?','”?')))){memory[group]=memory[group].filter(y=>y!==v);persist();show(input)}});
+    x.style.flex='none';x.setAttribute('aria-label',(tr('Olvidar ','Forget '))+v);
     box.appendChild(chip);
   });
   if(!box.children.length){box.remove();return}

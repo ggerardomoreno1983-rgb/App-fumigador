@@ -1,6 +1,6 @@
 // Vista previa: muestra el mismo PDF que se envía con "Compartir".
 (function(){
-const t=(es,en)=>appLanguage==='es'?es:en;
+const t=tr;
 const dlg=document.createElement('dialog');dlg.id='previewDialog';dlg.className='no-print';
 dlg.style.cssText='width:100vw;max-width:800px;height:100dvh;max-height:100dvh;border:0;padding:0;background:#777';
 dlg.innerHTML='<div style="position:sticky;top:0;display:flex;gap:8px;justify-content:space-between;background:#183b2b;padding:calc(10px + env(safe-area-inset-top)) 12px 10px"><button type="button" id="pvClose"></button><button type="button" id="pvShare"></button></div><div id="pvPages" style="padding:8px"></div>';
