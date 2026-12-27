@@ -39,7 +39,7 @@ function build(o){
  [['SOLEADO','Sunny / Soleado'],['NUBLADO','Cloudy / Nublado'],['CALIENTE','Hot / Caliente'],['LLUVIOSO','Rainy / Lluvioso'],['VENTOSO','Windy / Ventoso']].forEach(([v,label],i)=>{const x=L+i*38;d.rect(x,y-3.2,3.6,3.6);if((o.weather||[]).includes(v)){d.line(x,y-3.2,x+3.6,y+.4);d.line(x,y+.4,x+3.6,y-3.2)}font(false,8.5);d.text(label,x+5,y)});y+=8;
  pair(['Temperature / Temperatura (°C):',o.temperature]);
  pair(['Varieties / Variedades:',(o.variety||[]).join(', ')]);
- block('Treated block / Bloque tratado:',o.block,2);
+ block('Treated block, observations / Bloque tratado, observaciones:',o.block,2);
  room(14);y+=3;font(false,8);
  d.text(['All the information requested is of major importance. Please complete it carefully. Thank you for your cooperation.','Toda la información solicitada es de gran importancia. Por favor, complete cuidadosamente. Gracias por su cooperación.'],105,y,{align:'center'});
  // Estado del reporte, siempre al final.
