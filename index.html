@@ -80,6 +80,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 }
 body.lang-en .appform-heading:after{content:""}
 </style>
+<style>#installBtn{display:none!important}</style>
 </head>
 <body>
 <header><h1><img class="brand-icon" src="verge-logo.png" alt="Logotipo Verger Thompson">VERGER THOMPSON</h1><span id="status">Reportes de fumigación</span></header>
@@ -253,7 +254,10 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
 
 </script>
 <script src="orders.js"></script>
-<script src="rpt.js"></script>
+<script src="jspdf.min.js"></script>
+<script src="pdf.js"></script>
+<script src="install.js"></script>
+<script src="lock.js"></script>
 <script src="suggest.js"></script>
 </body>
 </html>
